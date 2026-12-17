@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТЖБ №2 · Геометрия · 8-сынып</title>
+<style>
+  :root{
+    --ink:#1f2933; --muted:#5f6b7a; --line:#d5d9e0; --bg:#f4f5f7; --paper:#ffffff;
+    --accent:#1d3a6b; --accent-soft:#e8edf6; --ok:#2f6b3a; --warn:#9a3412;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Times New Roman",Georgia,"PT Serif",serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:16px}
+  .paper{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px 30px}
+  h1{font-size:24px;margin:0 0 4px;text-align:center;letter-spacing:.3px}
+  .sub{text-align:center;color:var(--muted);margin:0}
+  .rule{border:0;border-top:1px solid var(--line);margin:18px 0}
+  .meta{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0}
+  .meta dt{color:var(--muted)} .meta dd{margin:0}
+  label.fl{display:block;font-weight:bold;margin:16px 0 6px}
+  input.txt,select{width:100%;padding:10px 12px;font:inherit;border:1px solid #b8bec8;border-radius:4px;background:#fff;color:var(--ink)}
+  input.txt:focus,select:focus,input.num:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .vars{display:flex;gap:12px}
+  .vars label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #b8bec8;border-radius:4px;padding:10px;cursor:pointer}
+  .vars input{accent-color:var(--accent)}
+  .vars label.on{border-color:var(--accent);background:var(--accent-soft)}
+  .info{background:#fafafa;border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 16px;margin-top:20px;font-size:16px}
+  .info ul{margin:6px 0 0;padding-left:20px}
+  .btn{font:inherit;padding:10px 22px;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  .btn:disabled{background:#aab3c2;border-color:#aab3c2;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--accent)}
+  .btn.ghost:disabled{color:#aab3c2;background:#fff}
+  .center{text-align:center;margin-top:22px}
+  /* Test header */
+  .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+  .bar .in{max-width:820px;margin:0 auto;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+  .who{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .timer{font-family:"Courier New",monospace;font-size:20px;font-weight:bold;border:1px solid var(--line);padding:2px 10px;border-radius:4px}
+  .timer.low{color:var(--warn);border-color:var(--warn)}
+  .pal{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+  .pal button{width:38px;height:34px;font:inherit;font-size:15px;border:1px solid #b8bec8;background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}
+  .pal button.done{background:var(--accent-soft);border-color:#8ea2c6}
+  .pal button.cur{outline:2px solid var(--accent)}
+  .thead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .thead h2{font-size:21px;margin:0}
+  .tag{font-size:14px;color:var(--muted)}
+  .qtext{margin:8px 0 12px}
+  .fig{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin:10px 0 14px}
+  .fig svg{max-width:100%;height:auto}
+  .part{border-top:1px dashed var(--line);padding:14px 0}
+  .plabel{margin-bottom:8px}
+  .numrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  input.num{width:200px;max-width:100%;padding:9px 12px;font:inherit;font-size:20px;border:1px solid #8a93a3;border-radius:4px}
+  .keys{display:flex;gap:8px;margin-top:8px}
+  .keys button{min-width:52px;height:40px;font:inherit;font-size:22px;border:1px solid #8a93a3;background:#f7f8fa;border-radius:4px;cursor:pointer;color:var(--ink)}
+  .keys button:active{background:var(--accent-soft)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid #b8bec8;border-radius:4px;padding:10px 12px;cursor:pointer;background:#fff;font:inherit;text-align:left;color:var(--ink)}
+  .opt.on{border-color:var(--accent);background:var(--accent-soft)}
+  .opt .mk{width:24px;height:24px;flex:0 0 24px;border:1px solid #8a93a3;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .opt.on .mk{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .opts.pic .opt{flex-direction:column;align-items:center}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+  .hint{font-size:15px;color:var(--muted);margin-top:6px}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+  .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+  .fr>span:last-child{padding:0 3px}
+  /* modal */
+  .ov{position:fixed;inset:0;background:rgba(20,25,35,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .ov.show{display:flex}
+  .modal{background:#fff;border-radius:6px;max-width:460px;width:100%;padding:22px 24px;border-top:4px solid var(--accent)}
+  .modal.warn{border-top-color:var(--warn)}
+  .modal h3{margin:0 0 10px;font-size:20px}
+  .modal .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+  .score{font-size:34px;text-align:center;margin:14px 0;font-weight:bold}
+  .hidden{display:none}
+  @media (max-width:560px){
+    body{font-size:17px}.paper{padding:18px 16px}.meta{grid-template-columns:1fr}.meta dt{margin-top:6px}
+    .nav .btn{padding:10px 14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ БАСТАПҚЫ БЕТ ============ -->
+<div id="start" class="wrap">
+  <div class="paper">
+    <h1>Тоқсандық жиынтық бағалау №2</h1>
+    <p class="sub">ІІ тоқсан · 2026–2027 оқу жылы</p>
+    <hr class="rule">
+    <dl class="meta">
+      <dt>Пән:</dt><dd>Геометрия</dd>
+      <dt>Сынып:</dt><dd>8-сынып</dd>
+      <dt>Тақырып:</dt><dd>Тікбұрышты үшбұрыштың қабырғалары мен бұрыштары арасындағы қатыныстар</dd>
+      <dt>Мұғалім:</dt><dd>математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы</dd>
+    </dl>
+    <hr class="rule">
+
+    <label class="fl" for="fio">Тегі, аты</label>
+    <input id="fio" class="txt" type="text" placeholder="Введите ФИ" autocomplete="off">
+
+    <label class="fl" for="cls">Сынып</label>
+    <select id="cls">
+      <option value="">— таңдаңыз —</option>
+      <option value="8Ә">8Ә</option>
+    </select>
+
+    <span class="fl" style="display:block;font-weight:bold;margin:16px 0 6px">Нұсқа</span>
+    <div class="vars">
+      <label id="lv1"><input type="radio" name="var" value="1"> 1-нұсқа</label>
+      <label id="lv2"><input type="radio" name="var" value="2"> 2-нұсқа</label>
+    </div>
+
+    <div class="info">
+      <b>Жұмысты орындау ережелері</b>
+      <ul>
+        <li>Орындау уақыты – <b>40 минут</b>. Уақыт біткенде жұмыс автоматты түрде тапсырылады.</li>
+        <li>Максимал балл – <b>20 балл</b>, тапсырмалар саны – 10.</li>
+        <li>Сан жауабын бүтін сан, жай бөлшек (мысалы, 3/5) немесе ондық бөлшек (0,6) түрінде жазуға болады.</li>
+        <li>Тест кезінде бетті (вкладканы) жасыруға немесе басқа бетке өтуге болмайды. <b>Бетті жасырған жағдайда баға 1 баллға төмендетіледі.</b></li>
+      </ul>
+    </div>
+
+    <div class="center"><button id="go" class="btn" disabled>Келесі →</button></div>
+  </div>
+</div>
+
+<!-- ============ ТЕСТ ============ -->
+<div id="test" class="hidden">
+  <div class="bar"><div class="in">
+    <div class="who" id="who"></div>
+    <div class="timer" id="timer">40:00</div>
+  </div></div>
+  <div class="wrap">
+    <div class="pal" id="pal"></div>
+    <div class="paper" id="task"></div>
+  </div>
+</div>
+
+<!-- ============ НӘТИЖЕ ============ -->
+<div id="result" class="wrap hidden">
+  <div class="paper">
+    <h1>Жұмыс аяқталды</h1>
+    <p class="sub" id="rWho"></p>
+    <hr class="rule">
+    <div class="score" id="rScore"></div>
+    <div id="rDetails" style="text-align:center"></div>
+    <p id="rSend" class="hint" style="text-align:center;margin-top:16px"></p>
+  </div>
+</div>
+
+<!-- ============ МОДАЛЬДЫ ТЕРЕЗЕЛЕР ============ -->
+<div class="ov" id="ovWarn"><div class="modal warn">
+  <h3>Назар аударыңыз!</h3>
+  <p id="warnText"></p>
+  <div class="acts"><button class="btn" id="warnOk">Түсіндім, жалғастыру</button></div>
+</div></div>
+
+<div class="ov" id="ovFinish"><div class="modal">
+  <h3>Жұмысты аяқтау</h3>
+  <p id="finText"></p>
+  <div class="acts">
+    <button class="btn ghost" id="finNo">Жоқ, оралу</button>
+    <button class="btn" id="finYes">Иә, аяқтау</button>
+  </div>
+</div></div>
+
+<script>
+/* ================== БАПТАУЛАР ================== */
+// Apps Script веб-қосымшасының сілтемесін осында қойыңыз (Развернуть → Веб-приложение → URL)
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzv8gbj7lJG42aPnUi7F1beIVEZ48T6qeDnbP1IV0afawczqspjzlQCB8haAvWFTEc/exec";
+const DURATION_MIN = 40;
+const MAX_SCORE = 20;
+const BLUR_PENALTY = 1;       // бетті жасырғаны үшін айып балл (бір рет)
+const TEST_ID = "TZHB2_GEOM_8";
+
+/* ================== SVG КӨМЕКШІЛЕРІ ================== */
+const S = "#1f2933";
+function fr(a,b){return `<span class="fr"><span>${a}</span><span>${b}</span></span>`;}
+function cap(l,svg){return `<div style="text-align:center"><div>${l}</div>${svg}</div>`;}
+function nrm(v){const l=Math.hypot(v[0],v[1]);return [v[0]/l,v[1]/l];}
+function txt(x,y,t,o={}){return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="Times New Roman,serif" font-size="${o.fs||17}" ${o.it?'font-style="italic"':''} text-anchor="${o.a||'middle'}" dominant-baseline="middle" fill="${o.c||S}">${t}</text>`;}
+function arc(P,Q1,Q2,r,label){
+  const d1=nrm([Q1[0]-P[0],Q1[1]-P[1]]), d2=nrm([Q2[0]-P[0],Q2[1]-P[1]]);
+  const s=[P[0]+r*d1[0],P[1]+r*d1[1]], e=[P[0]+r*d2[0],P[1]+r*d2[1]];
+  const sw=(d1[0]*d2[1]-d1[1]*d2[0])>0?1:0;
+  const m=nrm([d1[0]+d2[0],d1[1]+d2[1]]);
+  return `<path d="M${s[0]},${s[1]} A${r},${r} 0 0 ${sw} ${e[0]},${e[1]}" fill="none" stroke="${S}" stroke-width="1.3"/>`+
+         (label?txt(P[0]+(r+15)*m[0],P[1]+(r+15)*m[1],label,{fs:15}):'');
+}
+/* Тікбұрышты үшбұрыш: C – тік бұрыш, AC – тік катет (a), BC – көлденең катет (b) */
+function rt(o){
+  const W=o.W||300,H=o.H||210,pad=42;
+  const k=Math.min((W-2*pad)/o.b,(H-2*pad)/o.a);
+  const ox=(W-o.b*k)/2, oy=(H+o.a*k)/2;
+  const C=[ox,oy],A=[ox,oy-o.a*k],B=[ox+o.b*k,oy];
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
+  g+=`<polygon points="${A} ${B} ${C}" fill="none" stroke="${S}" stroke-width="1.8"/>`;
+  g+=`<path d="M${C[0]},${C[1]-12} H${C[0]+12} V${C[1]}" fill="none" stroke="${S}" stroke-width="1.2"/>`;
+  g+=txt(A[0]-14,A[1]-6,'A',{it:1})+txt(B[0]+14,B[1]+8,'B',{it:1})+txt(C[0]-14,C[1]+10,'C',{it:1});
+  if(o.sAC) g+=txt(C[0]-10,(A[1]+C[1])/2,o.sAC,{a:'end'});
+  if(o.sBC) g+=txt((B[0]+C[0])/2,C[1]+18,o.sBC);
+  if(o.sAB){const n=nrm([o.a,-o.b]);g+=txt((A[0]+B[0])/2+18*n[0],(A[1]+B[1])/2+18*n[1],o.sAB);}
+  if(o.arcB) g+=arc(B,C,A,30,o.arcB);
+  if(o.arcA) g+=arc(A,C,B,26,o.arcA);
+  return g+'</svg>';
+}
+/* Гипотенузаға түсірілген биіктік */
+function ht(ah,hb){
+  const W=340,H=215,x0=30,y0=180,k=280/(ah+hb),ch=Math.sqrt(ah*hb);
+  const A=[x0,y0],B=[x0+280,y0],Hh=[x0+ah*k,y0],C=[x0+ah*k,y0-ch*k];
+  const dA=nrm([A[0]-C[0],A[1]-C[1]]),dB=nrm([B[0]-C[0],B[1]-C[1]]),q=12;
+  const p1=[C[0]+q*dA[0],C[1]+q*dA[1]],p3=[C[0]+q*dB[0],C[1]+q*dB[1]],p2=[p1[0]+q*dB[0],p1[1]+q*dB[1]];
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
+  g+=`<polygon points="${A} ${B} ${C}" fill="none" stroke="${S}" stroke-width="1.8"/>`;
+  g+=`<line x1="${C[0]}" y1="${C[1]}" x2="${Hh[0]}" y2="${Hh[1]}" stroke="${S}" stroke-width="1.3" stroke-dasharray="6 4"/>`;
+  g+=`<path d="M${p1} L${p2} L${p3}" fill="none" stroke="${S}" stroke-width="1.2"/>`;
+  g+=`<path d="M${Hh[0]-10},${y0} V${y0-10} H${Hh[0]}" fill="none" stroke="${S}" stroke-width="1.2"/>`;
+  g+=txt(A[0]-12,A[1]+8,'A',{it:1})+txt(B[0]+12,B[1]+8,'B',{it:1})+txt(C[0],C[1]-14,'C',{it:1})+txt(Hh[0],y0+16,'H',{it:1});
+  g+=txt((A[0]+Hh[0])/2,y0+16,String(ah))+txt((Hh[0]+B[0])/2,y0+16,String(hb));
+  return g+'</svg>';
+}
+/* Торкөздегі бұрыш: көлденең катет a, тік катет b */
+function grid(a,b){
+  const u=20,W=6*u+10,H=6*u,x0=10,y0=H-10;
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
+  for(let x=x0%u;x<=W;x+=u) g+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#d7dbe2" stroke-width="1"/>`;
+  for(let y=y0%u;y<=H;y+=u) g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#d7dbe2" stroke-width="1"/>`;
+  const O=[x0,y0],P=[x0+a*u,y0],Q=[x0+a*u,y0-b*u];
+  g+=`<polygon points="${O} ${P} ${Q}" fill="none" stroke="${S}" stroke-width="1.8"/>`;
+  g+=arc(O,P,Q,16,'');
+  const h=nrm([a,-b]), m=nrm([1+h[0],h[1]]);
+  g+=txt(O[0]+28*m[0]+4,O[1]+28*m[1],'α',{it:1,fs:15});
+  return g+'</svg>';
+}
+
+/* ================== ТАПСЫРМАЛАР ================== */
+const R3 = Math.sqrt(3);
+const MC_SIMPL = ['sin²α','cos²α','1','tg α'];
+const TASKS = {
+1: [
+ {obj:'8.1.3.2', pts:2,
+  q:`Суретте <i>C</i> бұрышы тік болатын <i>ABC</i> үшбұрышы берілген: <i>AC</i> = 8, <i>BC</i> = 6, <i>AB</i> = 10. Табыңыз:`,
+  fig:()=>rt({a:8,b:6,sAC:'8',sBC:'6',sAB:'10'}),
+  parts:[{l:'а) sin <i>A</i> =',t:'num',ans:3/5},{l:'ә) ctg <i>B</i> =',t:'num',ans:3/4}]},
+ {obj:'8.1.3.3', pts:2,
+  q:`Пифагор теоремасын қолданып, есептерді шығарыңыз.`,
+  parts:[{l:'а) Тікбұрышты үшбұрыштың катеттері 9 см және 12 см. Гипотенузасын табыңыз (см).',t:'num',ans:15},
+         {l:'ә) Тіктөртбұрыштың диагоналі 26 см, бір қабырғасы 10 см. Екінші қабырғасын табыңыз (см).',t:'num',ans:24}]},
+ {obj:'8.1.3.4', pts:3,
+  q:`<i>C</i> бұрышы тік болатын <i>ABC</i> үшбұрышында <i>CH</i> – гипотенузаға түсірілген биіктік, <i>AH</i> = 9, <i>HB</i> = 16. Табыңыз:`,
+  fig:()=>ht(9,16),
+  parts:[{l:'а) <i>CH</i> =',t:'num',ans:12},{l:'ә) <i>AC</i> =',t:'num',ans:15},{l:'б) <i>BC</i> =',t:'num',ans:20}]},
+ {obj:'8.1.3.21', pts:2,
+  q:`α – сүйір бұрыш және sin α = ${fr(5,13)}. Табыңыз:`,
+  parts:[{l:'а) cos α =',t:'num',ans:12/13},{l:'ә) tg α =',t:'num',ans:5/12}]},
+ {obj:'8.1.3.22', pts:2,
+  q:`Негізгі тригонометриялық тепе-теңдіктерді қолданыңыз.`,
+  parts:[{l:'а) Өрнекті ықшамдаңыз: (1 − sin²α) · tg²α',t:'mc',opts:MC_SIMPL,ans:0},
+         {l:'ә) Өрнектің мәнін табыңыз: (sin α + cos α)² + (sin α − cos α)²',t:'num',ans:2}]},
+ {obj:'8.1.3.23', pts:2,
+  q:`Өрнектің мәнін табыңыз:`,
+  parts:[{l:`а) ${fr('2 sin 37°','cos 53°')} =`,t:'num',ans:2},{l:'ә) tg 18° · tg 72° + 5 =',t:'num',ans:6}]},
+ {obj:'8.1.3.24', pts:2,
+  q:`α – сүйір бұрыш және ctg α = ${fr(8,15)}. Табыңыз:`,
+  parts:[{l:'а) tg α =',t:'num',ans:15/8},{l:'ә) cos α =',t:'num',ans:8/17}]},
+ {obj:'8.1.3.5', pts:1,
+  q:`Торкөзді қағазда салынған қай суретте tg α = ${fr(2,3)} болатын α бұрышы көрсетілген?`,
+  parts:[{l:'Дұрыс суретті таңдаңыз:',t:'mc',pic:true,opts:[grid(4,2),grid(2,3),grid(3,2),grid(3,1)],ans:2}]},
+ {obj:'8.1.3.6', pts:2,
+  q:`Мәнін есептеңіз:`,
+  parts:[{l:'а) 2 sin 30° + tg 45° =',t:'num',ans:2},{l:'ә) 4 cos² 30° − 2 tg² 45° =',t:'num',ans:1}]},
+ {obj:'8.1.3.7', pts:2,
+  q:`Тікбұрышты үшбұрыштың элементтерін табыңыз (суреттерді қараңыз).`,
+  fig:()=>cap('а)',rt({a:1,b:R3,W:280,H:190,sAC:'x',sAB:'18 см',arcB:'30°'}))+cap('ә)',rt({a:R3,b:1,W:230,H:220,sBC:'7 см',sAB:'x',arcB:'60°'})),
+  parts:[{l:'а) Гипотенузасы 18 см, сүйір бұрышы 30°. Осы бұрышқа қарсы жатқан катетті табыңыз: <i>x</i> = (см)',t:'num',ans:9},
+         {l:'ә) 60° бұрышқа іргелес катеті 7 см. Гипотенузаны табыңыз: <i>x</i> = (см)',t:'num',ans:14}]}
+],
+2: [
+ {obj:'8.1.3.2', pts:2,
+  q:`Суретте <i>C</i> бұрышы тік болатын <i>ABC</i> үшбұрышы берілген: <i>AC</i> = 15, <i>BC</i> = 8, <i>AB</i> = 17. Табыңыз:`,
+  fig:()=>rt({a:15,b:8,sAC:'15',sBC:'8',sAB:'17'}),
+  parts:[{l:'а) cos <i>A</i> =',t:'num',ans:15/17},{l:'ә) tg <i>B</i> =',t:'num',ans:15/8}]},
+ {obj:'8.1.3.3', pts:2,
+  q:`Пифагор теоремасын қолданып, есептерді шығарыңыз.`,
+  parts:[{l:'а) Тікбұрышты үшбұрыштың катеттері 7 см және 24 см. Гипотенузасын табыңыз (см).',t:'num',ans:25},
+         {l:'ә) Тіктөртбұрыштың диагоналі 17 см, бір қабырғасы 8 см. Екінші қабырғасын табыңыз (см).',t:'num',ans:15}]},
+ {obj:'8.1.3.4', pts:3,
+  q:`<i>C</i> бұрышы тік болатын <i>ABC</i> үшбұрышында <i>CH</i> – гипотенузаға түсірілген биіктік, <i>AH</i> = 18, <i>HB</i> = 32. Табыңыз:`,
+  fig:()=>ht(18,32),
+  parts:[{l:'а) <i>CH</i> =',t:'num',ans:24},{l:'ә) <i>AC</i> =',t:'num',ans:30},{l:'б) <i>BC</i> =',t:'num',ans:40}]},
+ {obj:'8.1.3.21', pts:2,
+  q:`α – сүйір бұрыш және cos α = ${fr(3,5)}. Табыңыз:`,
+  parts:[{l:'а) sin α =',t:'num',ans:4/5},{l:'ә) tg α =',t:'num',ans:4/3}]},
+ {obj:'8.1.3.22', pts:2,
+  q:`Негізгі тригонометриялық тепе-теңдіктерді қолданыңыз.`,
+  parts:[{l:'а) Өрнекті ықшамдаңыз: (1 − cos²α) · ctg²α',t:'mc',opts:MC_SIMPL,ans:1},
+         {l:'ә) Өрнектің мәнін табыңыз: (sin α − cos α)² + 2 sin α · cos α',t:'num',ans:1}]},
+ {obj:'8.1.3.23', pts:2,
+  q:`Өрнектің мәнін табыңыз:`,
+  parts:[{l:`а) ${fr('3 cos 28°','sin 62°')} =`,t:'num',ans:3},{l:'ә) ctg 33° · ctg 57° + 4 =',t:'num',ans:5}]},
+ {obj:'8.1.3.24', pts:2,
+  q:`α – сүйір бұрыш және tg α = ${fr(7,24)}. Табыңыз:`,
+  parts:[{l:'а) ctg α =',t:'num',ans:24/7},{l:'ә) sin α =',t:'num',ans:7/25}]},
+ {obj:'8.1.3.5', pts:1,
+  q:`Торкөзді қағазда салынған қай суретте tg α = ${fr(3,4)} болатын α бұрышы көрсетілген?`,
+  parts:[{l:'Дұрыс суретті таңдаңыз:',t:'mc',pic:true,opts:[grid(3,4),grid(4,2),grid(5,3),grid(4,3)],ans:3}]},
+ {obj:'8.1.3.6', pts:2,
+  q:`Мәнін есептеңіз:`,
+  parts:[{l:'а) 4 sin 30° − tg 45° =',t:'num',ans:1},{l:'ә) 4 sin² 60° + ctg² 45° =',t:'num',ans:4}]},
+ {obj:'8.1.3.7', pts:2,
+  q:`Тікбұрышты үшбұрыштың элементтерін табыңыз (суреттерді қараңыз).`,
+  fig:()=>cap('а)',rt({a:1,b:R3,W:280,H:190,sAC:'x',sAB:'24 см',arcB:'30°'}))+cap('ә)',rt({a:R3,b:1,W:230,H:220,sBC:'9 см',sAB:'x',arcB:'60°'})),
+  parts:[{l:'а) Гипотенузасы 24 см, сүйір бұрышы 30°. Осы бұрышқа қарсы жатқан катетті табыңыз: <i>x</i> = (см)',t:'num',ans:12},
+         {l:'ә) 60° бұрышқа іргелес катеті 9 см. Гипотенузаны табыңыз: <i>x</i> = (см)',t:'num',ans:18}]}
+]};
+
+/* ================== КҮЙ ================== */
+let st = {fio:'',cls:'',v:0,cur:0,ans:[],blur:0,start:0,end:0,running:false,finished:false};
+let tick=null;
+const $=id=>document.getElementById(id);
+
+/* ================== БАСТАПҚЫ БЕТ ================== */
+function validate(){
+  const v=document.querySelector('input[name=var]:checked');
+  $('lv1').classList.toggle('on',!!v&&v.value==='1');
+  $('lv2').classList.toggle('on',!!v&&v.value==='2');
+  $('go').disabled=!($('fio').value.trim().length>=3 && $('cls').value && v);
+}
+['input','change'].forEach(ev=>{$('fio').addEventListener(ev,validate);$('cls').addEventListener(ev,validate);});
+document.querySelectorAll('input[name=var]').forEach(r=>r.addEventListener('change',validate));
+
+$('go').onclick=()=>{
+  st.fio=$('fio').value.trim().replace(/\s+/g,' ');
+  st.cls=$('cls').value;
+  st.v=+document.querySelector('input[name=var]:checked').value;
+  st.ans=TASKS[st.v].map(t=>t.parts.map(()=>null));
+  st.start=Date.now(); st.end=st.start+DURATION_MIN*60000; st.running=true;
+  $('start').classList.add('hidden'); $('test').classList.remove('hidden');
+  $('who').textContent=`${st.fio} · ${st.cls} · ${st.v}-нұсқа`;
+  buildPal(); show(0); runTimer();
+  window.scrollTo(0,0);
+};
+
+/* ================== ТАЙМЕР ================== */
+function runTimer(){
+  const upd=()=>{
+    const left=Math.max(0,st.end-Date.now()), m=Math.floor(left/60000), s=Math.floor(left%60000/1000);
+    $('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    $('timer').classList.toggle('low',left<5*60000);
+    if(left<=0){clearInterval(tick);finish('Уақыт бітті');}
+  };
+  upd(); tick=setInterval(upd,500);
+}
+
+/* ================== БЕТТЕР ================== */
+function answered(i){return st.ans[i].every(a=>a!==null&&String(a).trim()!=='');}
+function buildPal(){
+  $('pal').innerHTML=TASKS[st.v].map((t,i)=>`<button data-i="${i}">${i+1}</button>`).join('');
+  $('pal').querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+}
+function refreshPal(){
+  $('pal').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('done',answered(i));b.classList.toggle('cur',i===st.cur);});
+}
+function show(i){
+  st.cur=i; const T=TASKS[st.v][i], N=TASKS[st.v].length;
+  let h=`<div class="thead"><h2>${i+1}-тапсырма</h2><span class="tag">${T.pts} балл · ОМ ${T.obj}</span></div>`;
+  h+=`<div class="qtext">${T.q}</div>`;
+  if(T.fig) h+=`<div class="fig">${T.fig()}</div>`;
+  T.parts.forEach((p,j)=>{
+    h+=`<div class="part"><div class="plabel">${p.l}</div>`;
+    if(p.t==='num'){
+      const val=st.ans[i][j]??'';
+      h+=`<div class="numrow"><input class="num" data-j="${j}" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="${String(val).replace(/"/g,'&quot;')}" placeholder="жауабы"></div>
+          <div class="keys"><button type="button" data-j="${j}" data-k="−" title="минус">−</button><button type="button" data-j="${j}" data-k="/" title="бөлшек сызығы">/</button></div>`;
+    }else{
+      h+=`<div class="opts ${p.pic?'pic':''}">`+p.opts.map((o,k)=>
+        `<button type="button" class="opt ${st.ans[i][j]===k?'on':''}" data-j="${j}" data-k="${k}"><span class="mk">${'ABCD'[k]}</span><span>${o}</span></button>`).join('')+`</div>`;
+    }
+    h+=`</div>`;
+  });
+  h+=`<div class="nav"><button class="btn ghost" id="prev" ${i===0?'disabled':''}>← Алдыңғы</button>`+
+     (i<N-1?`<button class="btn" id="next">Келесі →</button>`:`<button class="btn" id="fin">Жұмысты аяқтау</button>`)+`</div>`;
+  $('task').innerHTML=h;
+
+  $('task').querySelectorAll('input.num').forEach(inp=>inp.addEventListener('input',()=>{st.ans[i][+inp.dataset.j]=inp.value;refreshPal();}));
+  $('task').querySelectorAll('.keys button').forEach(b=>{
+    b.addEventListener('mousedown',e=>e.preventDefault());
+    b.onclick=()=>{
+      const inp=$('task').querySelector(`input.num[data-j="${b.dataset.j}"]`);
+      const s=inp.selectionStart??inp.value.length, e=inp.selectionEnd??inp.value.length;
+      inp.setRangeText(b.dataset.k,s,e,'end'); inp.focus();
+      st.ans[i][+b.dataset.j]=inp.value; refreshPal();
+    };
+  });
+  $('task').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.ans[i][+b.dataset.j]=+b.dataset.k;show(i);});
+  $('prev').onclick=()=>{show(i-1);window.scrollTo(0,0);};
+  if($('next')) $('next').onclick=()=>{show(i+1);window.scrollTo(0,0);};
+  if($('fin')) $('fin').onclick=askFinish;
+  refreshPal();
+}
+
+/* ================== ТЕКСЕРУ ================== */
+function parseNum(s){
+  if(s===null||s===undefined) return NaN;
+  s=String(s).trim().replace(/[−–—]/g,'-').replace(/,/g,'.').replace(/\s+/g,'');
+  if(!s) return NaN;
+  if(s.includes('/')){
+    const p=s.split('/'); if(p.length!==2) return NaN;
+    const a=Number(p[0]),b=Number(p[1]); if(!isFinite(a)||!isFinite(b)||b===0||p[0]===''||p[1]==='') return NaN;
+    return a/b;
+  }
+  const n=Number(s); return isFinite(n)?n:NaN;
+}
+function grade(){
+  let total=0; const per=[];
+  TASKS[st.v].forEach((T,i)=>{
+    let sc=0;
+    T.parts.forEach((p,j)=>{
+      const a=st.ans[i][j];
+      if(p.t==='num'){const x=parseNum(a); if(!isNaN(x)&&Math.abs(x-p.ans)<1e-3) sc+=1;}
+      else if(a===p.ans) sc+=1;
+    });
+    sc=Math.min(sc,T.pts); per.push(sc); total+=sc;
+  });
+  return {total,per};
+}
+
+/* ================== АЯҚТАУ ================== */
+function askFinish(){
+  const miss=TASKS[st.v].map((t,i)=>answered(i)?null:i+1).filter(Boolean);
+  $('finText').innerHTML=miss.length?`Толық жауап берілмеген тапсырмалар: <b>${miss.join(', ')}</b>.<br>Жұмысты аяқтайсыз ба?`:'Барлық тапсырмаға жауап бердіңіз. Жұмысты аяқтайсыз ба?';
+  $('ovFinish').classList.add('show');
+}
+$('finNo').onclick=()=>$('ovFinish').classList.remove('show');
+$('finYes').onclick=()=>{$('ovFinish').classList.remove('show');finish('Оқушы аяқтады');};
+
+function finish(reason){
+  if(st.finished) return; st.finished=true; st.running=false; clearInterval(tick);
+  $('ovWarn').classList.remove('show'); $('ovFinish').classList.remove('show');
+  const g=grade(), pen=st.blur>0?BLUR_PENALTY:0, fin=Math.max(0,g.total-pen);
+  const spent=Math.min(Date.now(),st.end)-st.start, mm=Math.floor(spent/60000), ss=Math.floor(spent%60000/1000);
+  const key=`${TEST_ID}|${st.fio.toLowerCase()}|${st.cls}`;
+  let att=1; try{att=(+localStorage.getItem(key)||0)+1;localStorage.setItem(key,att);}catch(e){}
+
+  $('test').classList.add('hidden'); $('result').classList.remove('hidden'); window.scrollTo(0,0);
+  $('rWho').textContent=`${st.fio} · ${st.cls} · ${st.v}-нұсқа`;
+  $('rScore').textContent=`${fin} / ${MAX_SCORE}`;
+  $('rDetails').innerHTML=`Жинаған балл: ${g.total}`+(pen?` · Бетті жасырғаны үшін айып: −${pen} (жасыру саны: ${st.blur})`:'')+
+     `<br>Жұмсалған уақыт: ${mm} мин ${ss} с · ${reason}`;
+
+  const data={
+    test:'ТЖБ №2 Геометрия 8-сынып', fio:st.fio, cls:st.cls, variant:st.v,
+    raw:g.total, penalty:pen, score:fin, max:MAX_SCORE,
+    blur:st.blur, localAttempt:att, time:`${mm} мин ${ss} с`, reason,
+    perTask:g.per.map((s,i)=>`${i+1}:${s}/${TASKS[st.v][i].pts}`).join('; '),
+    answers:st.ans.map((a,i)=>`${i+1}) `+a.map(x=>x===null?'—':(typeof x==='number'?'ABCD'[x]:x)).join(' | ')).join('; ')
+  };
+  send(data);
+}
+function send(data){
+  if(!/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)){
+    $('rSend').textContent='Ескерту: Google Таблица сілтемесі (SCRIPT_URL) әлі қойылмаған — нәтиже жіберілмеді.';return;
+  }
+  $('rSend').textContent='Нәтиже мұғалімге жіберілуде…';
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+    .then(()=>{$('rSend').textContent='✓ Нәтиже мұғалімге жіберілді. Бетті жабуға болады.';})
+    .catch(()=>{$('rSend').innerHTML='Нәтиже жіберілмеді (интернет байланысын тексеріңіз). <button class="btn ghost" id="resend">Қайта жіберу</button>';
+                $('resend').onclick=()=>send(data);});
+}
+
+/* ================== БЕТТІ ЖАСЫРУДЫ БАҚЫЛАУ ================== */
+document.addEventListener('visibilitychange',()=>{
+  if(!st.running) return;
+  if(document.hidden){ st.blur++; }
+  else{
+    $('warnText').innerHTML=`Сіз тест бетін жасырдыңыз немесе басқа бетке өттіңіз (<b>${st.blur} рет</b>).<br>
+      Бетті жасырған жағдайда баға <b>1 баллға төмендетіледі</b>. Бұл туралы ақпарат мұғалімге жіберіледі.<br>Тест жалғасады, уақыт тоқтамайды.`;
+    $('ovWarn').classList.add('show');
+  }
+});
+$('warnOk').onclick=()=>$('ovWarn').classList.remove('show');
+window.addEventListener('beforeunload',e=>{if(st.running){e.preventDefault();e.returnValue='';}});
+</script>
+</body>
+</html>
